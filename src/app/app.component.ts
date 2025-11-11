@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { LocationService } from './location.service';
 import { WeatherApiService } from './weather-api.service';
+import { WeatherPageComponent } from './weather-page/weather-page.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, WeatherPageComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

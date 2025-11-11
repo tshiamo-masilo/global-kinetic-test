@@ -1,11 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import {DecimalPipe} from '@angular/common';
 
 @Component({
   selector: 'app-weather-page',
-  imports: [],
+  imports: [DecimalPipe],
   templateUrl: './weather-page.component.html',
   styleUrl: './weather-page.component.css'
 })
 export class WeatherPageComponent {
 
+  @Input() weather!: any;
+  @Input() loading = false;
+  @Input() error: string | null = null;
+  @Input() onRefresh!: () => void;
+
+  get iconUrl(): string {
+    if (!this.weather?.weather?.[0]?.icon) return '';
+    return `https://openweathermap.org/img/wn/${this.weather.weather[0].icon}@2x.png`;
+  }
 }

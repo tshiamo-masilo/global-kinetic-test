@@ -1,1 +1,44 @@
-<p>weather-page works!</p>
+<div class="weather-container">
+  <ng-container *ngIf="loading; else content">
+    <div class="loader">Loading weather...</div>
+  </ng-container>
+
+  <ng-template #content>
+    <ng-container *ngIf="error; else weatherInfo">
+      <div class="error">
+        <p>{{ error }}</p>
+        <button class="refresh-btn" (click)="onRefresh()">Try Again</button>
+      </div>
+    </ng-container>
+
+    <ng-template #weatherInfo>
+      <div class="weather-card">
+        <div class="header">
+          <h2>{{ weather.name }}, {{ weather.sys.country }}</h2>
+          <button class="refresh-btn" (click)="onRefresh()">Refresh</button>
+        </div>
+
+        <div class="main-info">
+          <img [src]="iconUrl" alt="Weather icon" class="weather-icon" />
+          <div class="temp">{{ weather.main.temp | number:'1.0-0' }}°C</div>
+          <div class="description">{{ weather.weather[0].description }}</div>
+        </div>
+
+        <div class="details">
+          <div class="detail-item">
+            <strong>Feels like:</strong> {{ weather.main.temp_min }}°C – {{ weather.main.temp_max }}°C
+          </div>
+          <div class="detail-item">
+            <strong>Humidity:</strong> {{ weather.main.humidity }}%
+          </div>
+          <div class="detail-item">
+            <strong>Wind:</strong> {{ weather.wind.speed }} m/s
+          </div>
+          <div class="detail-item">
+            <strong>Pressure:</strong> {{ weather.main.pressure }} hPa
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </ng-template>
+</div>
