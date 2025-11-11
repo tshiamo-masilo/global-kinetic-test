@@ -9,7 +9,7 @@ import {CommonModule, DecimalPipe} from '@angular/common';
 })
 export class WeatherPageComponent {
 
-  @Input() weather!: any;
+  @Input() weather: any;
   @Input() loading = false;
   @Input() error: string | null = null;
   @Output() refresh = new EventEmitter<void>();
