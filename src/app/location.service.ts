@@ -7,13 +7,14 @@ export class LocationService {
 
   getCurrentPosition(): Promise<GeolocationPosition> {
     return new Promise((resolve, reject) => {
+      console.log(resolve);
       if (!navigator.geolocation) {
         reject(new Error('Geolocation is not supported by your browser'));
         return;
       }
 
       navigator.geolocation.getCurrentPosition(
-        (position) => resolve(position),
+        (position) => resolve(position), 
         (error) => {
           let message = 'Unable to retrieve your location';
           switch (error.code) {

@@ -1,9 +1,9 @@
 import { Component, Input } from '@angular/core';
-import {DecimalPipe} from '@angular/common';
+import {CommonModule, DecimalPipe} from '@angular/common';
 
 @Component({
   selector: 'app-weather-page',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe,CommonModule],
   templateUrl: './weather-page.component.html',
   styleUrl: './weather-page.component.css'
 })

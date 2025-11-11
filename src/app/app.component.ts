@@ -6,7 +6,7 @@ import { WeatherPageComponent } from './weather-page/weather-page.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, WeatherPageComponent],
+  imports: [ WeatherPageComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -27,16 +27,28 @@ export class AppComponent {
   }
 
   async loadWeather() {
+    console.log("%%%%%%%%%%%%%%%%%5")
     this.loading = true;
     this.error = null;
 
     try {
       const position = await this.locationService.getCurrentPosition();
+      console.log("POSITION",position)
       const { latitude, longitude } = position.coords;
-
-      this.weather = await this.weatherService.getWeather(latitude, longitude);
+ 
+      this.weatherService.getWeather(latitude, longitude).subscribe(
+        data => {
+          this.weather = data;
+        },
+        error => {
+          this.error = 'Failed to load weather data';
+          console.log(error);
+        }
+      );
+      console.log("WEATHER",this.weather);
     } catch (err: any) {
       this.error = err.message || 'Failed to load weather';
+      console.log(err);
     } finally {
       this.loading = false;
     }
