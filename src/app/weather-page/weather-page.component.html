@@ -7,7 +7,7 @@
     <ng-container *ngIf="error; else weatherInfo">
       <div class="error">
         <p>{{ error }}</p>
-        <button class="refresh-btn" (click)="onRefresh()">Try Again</button>
+        <button class="refresh-btn" (click)="refresh.emit()">Try Again</button>
       </div>
     </ng-container>
 
@@ -15,7 +15,7 @@
       <div class="weather-card">
         <div class="header">
           <h2>{{ weather.name }}, {{ weather.sys.country }}</h2>
-          <button class="refresh-btn" (click)="onRefresh()">Refresh</button>
+          <button class="refresh-btn" (click)="refresh.emit()">Refresh</button>
         </div>
 
         <div class="main-info">

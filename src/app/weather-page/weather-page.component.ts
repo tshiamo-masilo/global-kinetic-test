@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import {CommonModule, DecimalPipe} from '@angular/common';
 
 @Component({
@@ -12,7 +12,7 @@ export class WeatherPageComponent {
   @Input() weather!: any;
   @Input() loading = false;
   @Input() error: string | null = null;
-  @Input() onRefresh!: () => void;
+  @Output() refresh = new EventEmitter<void>();
 
   get iconUrl(): string {
     if (!this.weather?.weather?.[0]?.icon) return '';
